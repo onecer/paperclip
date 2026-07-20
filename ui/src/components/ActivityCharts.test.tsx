@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import type { HeartbeatRun } from "@paperclipai/shared";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { i18n } from "@/i18n";
 import { RunActivityChart, SuccessRateChart } from "./ActivityCharts";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -14,6 +15,7 @@ let container: HTMLDivElement;
 let root: Root;
 
 beforeEach(() => {
+  void i18n.changeLanguage("en");
   vi.useFakeTimers();
   vi.setSystemTime(new Date("2026-04-20T12:00:00.000Z"));
   container = document.createElement("div");
@@ -105,6 +107,6 @@ describe("ActivityCharts", () => {
     );
 
     expect(container.textContent).not.toContain("No runs yet");
-    expect(container.querySelector("[title='2026-04-20: 2 runs']")).not.toBeNull();
+    expect(container.querySelector("[title^='2026-04-20: 2 runs']")).not.toBeNull();
   });
 });
