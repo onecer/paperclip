@@ -1,5 +1,9 @@
 {
   "You cannot remove yourself.": "您不能移除自己。",
+  "Copy as markdown": "复制为 Markdown",
+  "Delete code block": "删除代码块",
+  "Language": "语言",
+  "editable markdown": "可编辑的 Markdown",
   "#eab308": "#eab308",
   "#ef4444": "#ef4444",
   ") User-installed skills, not managed by Paperclip": "）用户安装的技能，不由 Paperclip 管理",
