@@ -10,6 +10,7 @@ import {
   taskStatusVarDefault,
 } from "../lib/status-colors";
 import { StatusGlyph } from "./StatusGlyph";
+import { useTranslation } from "react-i18next";
 
 /** Inline `--sc` local var pointing a status helper at a base-hue CSS var. */
 function scStyle(cssVar: string): CSSProperties {
@@ -26,6 +27,7 @@ function sentenceCaseStatus(status: string): string {
  * Generic status badge for runs / goals / approvals (not task status).
  */
 export function StatusBadge({ status }: { status: string }) {
+  const { t } = useTranslation();
   return (
     <span
       className={cn(
@@ -33,7 +35,7 @@ export function StatusBadge({ status }: { status: string }) {
         statusBadge[status] ?? statusBadgeDefault
       )}
     >
-      {status.replace(/_/g, " ")}
+      {t(`status.${status}`, { defaultValue: status.replace(/_/g, " ") })}
     </span>
   );
 }
@@ -44,6 +46,7 @@ export function StatusBadge({ status }: { status: string }) {
  * renders as "idle" (alias for dead code).
  */
 export function AgentStatusBadge({ status }: { status: string }) {
+  const { t } = useTranslation();
   const cssVar = agentStatusVar[status] ?? agentStatusVarDefault;
   const label = status === "active" ? "idle" : status;
   return (
@@ -51,7 +54,7 @@ export function AgentStatusBadge({ status }: { status: string }) {
       className="status-chip inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium leading-none whitespace-nowrap shrink-0"
       style={scStyle(cssVar)}
     >
-      {label.replace(/_/g, " ")}
+      {t(`status.${label}`, { defaultValue: label.replace(/_/g, " ") })}
     </span>
   );
 }
@@ -82,6 +85,7 @@ export function AgentStatusCapsule({ status }: { status: string }) {
  * unaffected.
  */
 export function IssueStatusBadge({ status }: { status: string }) {
+  const { t } = useTranslation();
   const cssVar = taskStatusVar[status] ?? taskStatusVarDefault;
   return (
     <span
@@ -92,7 +96,7 @@ export function IssueStatusBadge({ status }: { status: string }) {
       style={scStyle(cssVar)}
     >
       <StatusGlyph status={status} size="sm" />
-      {sentenceCaseStatus(status)}
+      {t(`status.${status}`, { defaultValue: sentenceCaseStatus(status) })}
     </span>
   );
 }
