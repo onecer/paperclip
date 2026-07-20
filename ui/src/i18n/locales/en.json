@@ -94,6 +94,29 @@
     "signOut": "Sign out",
     "signOutDescription": "End this browser session."
   },
+  "theme": {
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode",
+    "description": "Toggle the app appearance."
+  },
+  "auth": {
+    "authenticationFailed": "Authentication failed",
+    "loading": "Loading...",
+    "signInTitle": "Sign in to Paperclip",
+    "signUpTitle": "Create your Paperclip account",
+    "signInDescription": "Use your email and password to access this instance.",
+    "signUpDescription": "Create an account for this instance. Email confirmation is not required in v1.",
+    "requiredFields": "Please fill in all required fields.",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "working": "Working...",
+    "signIn": "Sign In",
+    "createAccount": "Create Account",
+    "needAccount": "Need an account?",
+    "alreadyHaveAccount": "Already have an account?",
+    "createOne": "Create one"
+  },
   "dashboard": {
     "welcome": "Welcome to Paperclip. Set up your first company and agent to get started.",
     "getStarted": "Get Started",

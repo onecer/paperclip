@@ -150,7 +150,7 @@ describe("AuthPage", () => {
     const root = await mount();
 
     const createOne = Array.from(container.querySelectorAll("button")).find(
-      (button) => button.textContent === "Create one",
+      (button) => button.textContent === "创建一个",
     );
     expect(createOne).not.toBeNull();
 
